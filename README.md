@@ -5,7 +5,11 @@ A friendly chat UI built with [Streamlit](https://ankit-n8n-assistant.streamlit.
 > **Note on screenshots:** These 5 images are attached in our chat (`n8n ss.png` through `n8n ss5.png`). To show them inside GitHub's `README.md`, save them in your repo (for example under `assets/`) and update the image paths below if needed (e.g. `./assets/n8n-ss1.png`).
 
 ---
-
+![Home & Voice UI](./assets/n8n-ss1.png)
+![Calendar Lookup](./assets/n8n-ss2.png)
+![Email Digest](./assets/n8n-ss3.png)
+![Sheet Creation Chat](./assets/n8n-ss4.png)
+![Google Sheets Tabs](./assets/n8n-ss5.png)
 ## Explain It Like I'm 10
 
 Imagine you have a super-smart robot helper sitting inside a clubhouse (**n8n**), and you have a walkie-talkie screen on your desk (**Streamlit**).
