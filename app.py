@@ -39,7 +39,7 @@ def render_voice_mic():
               status.textContent = "Sent: " + transcript;
               const url = new URL(window.parent.location.href);
               url.searchParams.set("voice", transcript);
-              window.parent.location.href = url.toString();
+              window.parent.history.replaceState({}, "", url.toString());
             };
 
             rec.onerror = (e) => {
@@ -253,12 +253,10 @@ for msg in st.session_state.messages:
             )
 
 voice_text = st.query_params.get("voice")
-if voice_text:
+if voice_text and voice_text != st.session_state.get("last_voice_prompt"):
+    st.session_state.last_voice_prompt = voice_text
     st.session_state.pending_prompt = voice_text
     st.query_params.clear()
-    st.rerun()
-
-render_voice_mic()
 
 typed_prompt = st.chat_input("Message Personal Assistant...")
 prompt = st.session_state.pending_prompt or typed_prompt
