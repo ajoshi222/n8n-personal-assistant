@@ -18,7 +18,26 @@ Imagine you have a super-smart robot helper sitting inside a clubhouse (**n8n**)
 5. The robot sends the answer back through **Respond to Webhook**, and your screen pops it up in a clean chat bubble.
 
 ---
-
+<details open>
+  <summary><strong>Visual Walkthrough (Click to expand / collapse)</strong></summary>
+  <br>
+  <div style="border: 1px solid #d0d7de; border-radius: 10px; padding: 16px;">
+    <p><strong>1. Home &amp; Voice UI</strong> — Warm cream-and-gradient chat UI, Workspace presets, and Speak mic.</p>
+    <img src="https://github.com/user-attachments/assets/..." alt="n8n ss" width="100%" />
+    <hr />
+    <p><strong>2. Calendar Lookup</strong> — Today's events and descriptions from Google Calendar.</p>
+    <img src="https://github.com/user-attachments/assets/..." alt="Calendar Lookup" width="100%" />
+    <hr />
+    <p><strong>3. Email Digest</strong> — Summary of unread important Gmail messages.</p>
+    <img src="https://github.com/user-attachments/assets/..." alt="Email Digest" width="100%" />
+    <hr />
+    <p><strong>4. Sheet Creation Chat</strong> — Creating the <code>December</code> tab via chat.</p>
+    <img src="https://github.com/user-attachments/assets/..." alt="Sheet Creation Chat" width="100%" />
+    <hr />
+    <p><strong>5. Google Sheets Tabs</strong> — Resulting <code>December</code> tab inside the workbook.</p>
+    <img src="https://github.com/user-attachments/assets/..." alt="Google Sheets Tabs" width="100%" />
+  </div>
+</details>
 ## Visual Walkthrough (From Your Screenshots)
 
 | Screenshot | What It Shows |
