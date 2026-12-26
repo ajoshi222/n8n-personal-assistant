@@ -202,7 +202,7 @@ for msg in st.session_state.messages:
     else:
         with st.chat_message("assistant", avatar=None):
             st.markdown(
-                f'<div class="assistant-bubble">{content}<div class="agent-badge"></div></div>',
+                f'<div class="assistant-bubble">{content}</div>',
                 unsafe_allow_html=True,
             )
 
