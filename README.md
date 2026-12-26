@@ -6,7 +6,8 @@ A friendly chat UI built with [Streamlit](https://ankit-n8n-assistant.streamlit.
 
 ---
 
-## Explain It Like I'm 10
+## Workflow
+
 
 Imagine you have a super-smart robot helper sitting inside a clubhouse (**n8n**), and you have a walkie-talkie screen on your desk (**Streamlit**).
 
