@@ -155,12 +155,19 @@ def call_n8n_agent(message: str) -> str:
             WEBHOOK_URL,
             json={
                 "chatInput": message,
+                "message": message,
                 "sessionId": st.session_state.session_id,
             },
             timeout=60,
         )
         response.raise_for_status()
-        data = response.json() if "application/json" in response.headers.get("content-type", "") else response.text
+        data = (
+            response.json()
+            if "application/json" in response.headers.get("content-type", "")
+            else response.text
+        )
+        if isinstance(data, list) and data:
+            data = data[0]
         if isinstance(data, dict):
             return (
                 data.get("output")
@@ -216,16 +223,5 @@ if prompt:
             unsafe_allow_html=True,
         )
 
-    if isinstance(data, list) and data:
-            data = data[0]
-    if isinstance(data, dict):
-        return (
-                data.get("output")
-                or data.get("text")
-                or data.get("response")
-                or data.get("message")
-                or str(data)
-            )
-    return str(data)
     st.session_state.messages.append({"role": "assistant", "content": reply})
     st.rerun()
