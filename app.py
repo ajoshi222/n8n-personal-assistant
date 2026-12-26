@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta, timezone
+import html
 import os
 import uuid
 import requests
@@ -61,10 +62,12 @@ def render_voice_mic() -> None:
             rec.onresult = (e) => {
               const t = e.results[0][0].transcript;
               status.textContent = "Heard: " + t;
-              const url = new URL(window.parent.location.href);
-              url.searchParams.set("voice", t);
-              window.parent.history.replaceState({}, "", url.toString());
-              window.parent.location.reload();
+              try {
+                const url = new URL(window.parent.location.href);
+                url.searchParams.set("voice", t);
+                window.parent.history.replaceState({}, "", url.toString());
+                window.parent.dispatchEvent(new PopStateEvent("popstate"));
+              } catch (_) {}
             };
             rec.onerror = (e) => {
               status.textContent = "Mic error: " + e.error;
@@ -82,11 +85,15 @@ st.markdown(
       .stApp {{
         background-color: #FAF7F2;
         color: #1F1E1C;
+        overflow-y: auto !important;
       }}
       .block-container {{
         max-width: 820px;
         padding-top: 2.2rem;
         padding-bottom: 6.5rem;
+      }}
+      [data-testid="stChatMessageAvatar"] {{
+        display: none !important;
       }}
       .insta-avatar {{
         width: 44px;
@@ -232,17 +239,15 @@ if not st.session_state.messages:
         unsafe_allow_html=True,
     )
 
-for msg in st.session_state.messages:
-    role = msg["role"]
-    content = msg["content"]
-    if role == "user":
-        st.markdown(f'<div class="user-bubble">{content}</div>', unsafe_allow_html=True)
-    else:
-        with st.chat_message("assistant", avatar=None):
-            st.markdown(
-                f'<div class="assistant-bubble">{content}</div>',
-                unsafe_allow_html=True,
-            )
+chat_container = st.container()
+with chat_container:
+    for msg in st.session_state.messages:
+        role = msg["role"]
+        content = html.escape(str(msg["content"])).replace("\n", "<br>")
+        if role == "user":
+            st.markdown(f'<div class="user-bubble">{content}</div>', unsafe_allow_html=True)
+        else:
+            st.markdown(f'<div class="assistant-bubble">{content}</div>', unsafe_allow_html=True)
 
 voice_text = st.query_params.get("voice")
 if voice_text and voice_text != st.session_state.last_voice_prompt:
@@ -258,15 +263,16 @@ if st.session_state.pending_prompt:
 
 if prompt:
     st.session_state.messages.append({"role": "user", "content": prompt})
-    st.markdown(f'<div class="user-bubble">{prompt}</div>', unsafe_allow_html=True)
-
-    with st.chat_message("assistant", avatar=None):
+    with chat_container:
+        st.markdown(
+            f'<div class="user-bubble">{html.escape(prompt).replace(chr(10), "<br>")}</div>',
+            unsafe_allow_html=True,
+        )
         with st.spinner("Thinking..."):
             reply = call_n8n_agent(prompt)
         st.markdown(
-            f'<div class="assistant-bubble">{reply}</div>',
+            f'<div class="assistant-bubble">{html.escape(str(reply)).replace(chr(10), "<br>")}</div>',
             unsafe_allow_html=True,
         )
 
     st.session_state.messages.append({"role": "assistant", "content": reply})
-    st.rerun()
