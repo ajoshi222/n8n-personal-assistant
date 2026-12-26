@@ -26,9 +26,12 @@ Imagine you have a super-smart robot helper sitting inside a clubhouse (**n8n**)
 | `n8n ss.png` (Home & Voice UI) | Warm cream-and-gradient chat UI with **Workspace** sidebar presets, **🎙️ Speak** mic button, and greeting heade <img width="1906" height="860" alt="n8n ss" src="https://github.com/user-attachments/assets/2a7af584-5b41-4a00-8d61-49ca25e9df40" />
 |
 | `n8n ss2.png` (Calendar Lookup) | Answering *"What is on my calendar today?"* with timed events and descriptions ([
-<img width="1307" height="836" alt="Screenshot 2026-12-26 160218" src="https://github.com/user-attachments/assets/35bca9af-abc3-4e79-b25d-794eec337c11" />
-. |
+<img width="1307" height="836" alt="Screenshot 2026-12-26 160218" src="https://github.com/user-attachments/assets/35bca9af-abc3-4e79-b25d-794eec337c11" /> 
+|
+
+.|
 | `n8n ss3.png` (Email Digest) | Summarizing unread important Gmail messages (including security alerts and newsletters) <img width="1287" height="743" alt="Screenshot 2026-12-26 160237" src="https://github.com/user-attachments/assets/2f6b2d85-f933-41d5-901c-8a0637b735b7" />
+
 . |
 | `n8n ss4.png` (Sheet Creation Chat) | Creating a new sheet tab from chat (*"create a Google sheet name of December"* → `Created.`) <img width="1078" height="618" alt="Screenshot 2026-12-26 162629" src="https://github.com/user-attachments/assets/d364ac49-c870-4ce5-9c97-8f2070d6bfa1" />
 . |
