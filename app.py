@@ -1,6 +1,18 @@
 import uuid
+from datetime import datetime, timezone, timedelta
 import requests
 import streamlit as st
+
+def get_greeting() -> str:
+    ist_now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+    hour = ist_now.hour
+    if 5 <= hour < 12:
+        return "Good morning, Ankit"
+    if 12 <= hour < 17:
+        return "Good afternoon, Ankit"
+    if 17 <= hour < 22:
+        return "Good evening, Ankit"
+    return "Good night, Ankit"
 
 st.set_page_config(
     page_title="Personal Assistant",
@@ -212,7 +224,7 @@ if prompt:
     st.session_state.messages.append({"role": "user", "content": prompt})
     st.markdown(f'<div class="user-bubble">{prompt}</div>', unsafe_allow_html=True)
 
-    with st.chat_message("assistant", avatar="✦"):
+    with st.chat_message("assistant", avatar="🤖"):
         with st.spinner("Thinking..."):
             try:
                 res = requests.post(
