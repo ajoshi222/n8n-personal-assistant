@@ -40,17 +40,24 @@ if user_message:
         # append the user message to message history
         st.session_state.messages.append({"role": "user", "content": user_message})
     
-    # send the user message to the n8n webhook
-    response = requests.post(
-        "https://anku222.app.n8n.cloud/webhook-test/5968acb8-2e79-4e57-a039-1f3506f785d7",  # replace with your n8n webhook URL
-        json={"message": user_message}
-    )
-    
-    # get the AI response from webhook
-    ai_response = response.json()[0]["output"]
-    
-    # display the AI response in chat
-    with st.chat_message("assistant"):
-        st.markdown(ai_response)
-        # append the AI response to message history
-        st.session_state.messages.append({"role": "assistant", "content": ai_response})
+    # # send the user message to the n8n webhook
+    # response = requests.post(
+    #     "https://anku222.app.n8n.cloud/webhook-test/5968acb8-2e79-4e57-a039-1f3506f785d7",  # replace with your n8n webhook URL
+    #     json={"message": user_message}
+    # )
+
+WEBHOOK_URL = st.secrets["N8N_WEBHOOK_URL"]
+response = requests.post(
+    WEBHOOK_URL,
+    json={"message": user_message},
+    timeout=60,
+)
+response.raise_for_status()
+data = response.json()
+
+if isinstance(data, list) and data:
+    ai_response = data[0].get("output") or data[0].get("response") or str(data[0])
+elif isinstance(data, dict):
+    ai_response = data.get("output") or data.get("response") or str(data)
+else:
+    ai_response = str(data)
