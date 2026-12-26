@@ -23,7 +23,8 @@ Imagine you have a super-smart robot helper sitting inside a clubhouse (**n8n**)
 
 | Screenshot | What It Shows |
 | :--- | :--- |
-| `n8n ss.png` (Home & Voice UI) | Warm cream-and-gradient chat UI with **Workspace** sidebar presets, **🎙️ Speak** mic button, and greeting header ([source 1](https://github.com/ajoshi222)). |
+| `n8n ss.png` (Home & Voice UI) | Warm cream-and-gradient chat UI with **Workspace** sidebar presets, **🎙️ Speak** mic button, and greeting header ([source 1](https://github.com/ajoshi222)). <img width="1906" height="860" alt="n8n ss" src="https://github.com/user-attachments/assets/2a7af584-5b41-4a00-8d61-49ca25e9df40" />
+|
 | `n8n ss2.png` (Calendar Lookup) | Answering *"What is on my calendar today?"* with timed events and descriptions ([source 2](https://github.com/ajoshi222/n8n-personal-assistant)). |
 | `n8n ss3.png` (Email Digest) | Summarizing unread important Gmail messages (including security alerts and newsletters) ([source 3](https://github.com/copilot)). |
 | `n8n ss4.png` (Sheet Creation Chat) | Creating a new sheet tab from chat (*"create a Google sheet name of December"* → `Created.`) ([source 4](https://github.com/issues)). |
