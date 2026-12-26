@@ -23,41 +23,22 @@ Imagine you have a super-smart robot helper sitting inside a clubhouse (**n8n**)
   <br>
   <div style="border: 1px solid #d0d7de; border-radius: 10px; padding: 16px;">
     <p><strong>1. Home &amp; Voice UI</strong> — Warm cream-and-gradient chat UI, Workspace presets, and Speak mic.</p>
-    <img src="https://github.com/user-attachments/assets/..." alt="n8n ss" width="100%" />
+    <img  width="1906" height="860" alt="n8n ss" src="https://github.com/user-attachments/assets/2a7af584-5b41-4a00-8d61-49ca25e9df40" />
     <hr />
     <p><strong>2. Calendar Lookup</strong> — Today's events and descriptions from Google Calendar.</p>
-    <img src="https://github.com/user-attachments/assets/..." alt="Calendar Lookup" width="100%" />
+    <img width="1307" height="836" alt="Screenshot 2026-12-26 160218" src="https://github.com/user-attachments/assets/35bca9af-abc3-4e79-b25d-794eec337c11" />
     <hr />
     <p><strong>3. Email Digest</strong> — Summary of unread important Gmail messages.</p>
-    <img src="https://github.com/user-attachments/assets/..." alt="Email Digest" width="100%" />
+    <img width="1287" height="743" alt="Screenshot 2026-12-26 160237" src="https://github.com/user-attachments/assets/2f6b2d85-f933-41d5-901c-8a0637b735b7" />
     <hr />
     <p><strong>4. Sheet Creation Chat</strong> — Creating the <code>December</code> tab via chat.</p>
-    <img src="https://github.com/user-attachments/assets/..." alt="Sheet Creation Chat" width="100%" />
+    <img  width="1078" height="618" alt="Screenshot 2026-12-26 162629" src="https://github.com/user-attachments/assets/d364ac49-c870-4ce5-9c97-8f2070d6bfa1"  />
     <hr />
     <p><strong>5. Google Sheets Tabs</strong> — Resulting <code>December</code> tab inside the workbook.</p>
-    <img src="https://github.com/user-attachments/assets/..." alt="Google Sheets Tabs" width="100%" />
+    <img width="1042" height="721" alt="n8n ss5" src="https://github.com/user-attachments/assets/37e4c1d8-7825-4a25-b17d-7a97c136af37"/>
   </div>
 </details>
-## Visual Walkthrough (From Your Screenshots)
 
-| Screenshot | What It Shows |
-| :--- | :--- |
-| `n8n ss.png` (Home & Voice UI) | Warm cream-and-gradient chat UI with **Workspace** sidebar presets, **🎙️ Speak** mic button, and greeting heade <img width="1906" height="860" alt="n8n ss" src="https://github.com/user-attachments/assets/2a7af584-5b41-4a00-8d61-49ca25e9df40" />
-|
-| `n8n ss2.png` (Calendar Lookup) | Answering *"What is on my calendar today?"* with timed events and descriptions ([
-<img width="1307" height="836" alt="Screenshot 2026-12-26 160218" src="https://github.com/user-attachments/assets/35bca9af-abc3-4e79-b25d-794eec337c11" /> 
-|
-
-.|
-| `n8n ss3.png` (Email Digest) | Summarizing unread important Gmail messages (including security alerts and newsletters) <img width="1287" height="743" alt="Screenshot 2026-12-26 160237" src="https://github.com/user-attachments/assets/2f6b2d85-f933-41d5-901c-8a0637b735b7" />
-
-. |
-| `n8n ss4.png` (Sheet Creation Chat) | Creating a new sheet tab from chat (*"create a Google sheet name of December"* → `Created.`) <img width="1078" height="618" alt="Screenshot 2026-12-26 162629" src="https://github.com/user-attachments/assets/d364ac49-c870-4ce5-9c97-8f2070d6bfa1" />
-. |
-| `n8n ss5.png` (Google Sheets Tabs) | The resulting `December` tab inside the workbook alongside `Sheet1`, `Total_Summary`, and `Google sheet` <img width="1042" height="721" alt="n8n ss5" src="https://github.com/user-attachments/assets/37e4c1d8-7825-4a25-b17d-7a97c136af37" />
- |
-
----
 
 ## How Everything Connects (Step-by-Step Workflow)
 
