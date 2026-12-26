@@ -4,6 +4,52 @@ import uuid
 import requests
 import streamlit as st
 
+import streamlit.components.v1 as components
+
+def render_voice_mic():
+    components.html(
+        """
+        <div style="display:flex;align-items:center;gap:10px;font-family:sans-serif;">
+          <button id="micBtn" type="button"
+            style="padding:8px 14px;border-radius:999px;border:1px solid #EAE1DC;background:#FFFFFF;color:#1F1E1C;cursor:pointer;font-size:14px;">
+            🎙️ Speak
+          </button>
+          <span id="micStatus" style="font-size:13px;color:#6E6A63;"></span>
+        </div>
+        <script>
+          const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+          const btn = document.getElementById("micBtn");
+          const status = document.getElementById("micStatus");
+
+          if (!SpeechRecognition) {
+            btn.disabled = true;
+            status.textContent = "Browser voice input supported nahi hai (Chrome use karo).";
+          } else {
+            const rec = new SpeechRecognition();
+            rec.lang = "en-IN"; // Hindi+English ke liye "hi-IN" ya "en-IN"
+            rec.interimResults = false;
+
+            btn.onclick = () => {
+              status.textContent = "Listening...";
+              rec.start();
+            };
+
+            rec.onresult = (event) => {
+              const transcript = event.results[0][0].transcript;
+              status.textContent = "Sent: " + transcript;
+              const url = new URL(window.parent.location.href);
+              url.searchParams.set("voice", transcript);
+              window.parent.location.href = url.toString();
+            };
+
+            rec.onerror = (e) => {
+              status.textContent = "Mic error: " + e.error;
+            };
+          }
+        </script>
+        """,
+        height=48,
+    )
 st.set_page_config(
     page_title="Personal Assistant",
     page_icon="✦",
@@ -205,6 +251,14 @@ for msg in st.session_state.messages:
                 f'<div class="assistant-bubble">{content}</div>',
                 unsafe_allow_html=True,
             )
+
+voice_text = st.query_params.get("voice")
+if voice_text:
+    st.session_state.pending_prompt = voice_text
+    st.query_params.clear()
+    st.rerun()
+
+render_voice_mic()
 
 typed_prompt = st.chat_input("Message Personal Assistant...")
 prompt = st.session_state.pending_prompt or typed_prompt
