@@ -79,6 +79,33 @@ def render_voice_mic() -> None:
     )
 
 
+.user-bubble {
+  background: linear-gradient(135deg, #F58529 0%, #DD2A7B 52%, #8134AF 100%);
+  color: #FFFFFF;
+  border-radius: 18px 18px 4px 18px;
+  padding: 0.85rem 1.12rem;
+  margin: 0.85rem 0 0.85rem auto;
+  max-width: 80%;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  box-shadow: 0 10px 22px rgba(221, 42, 123, 0.18);
+}
+.assistant-bubble {
+  background-color: #FFFFFF;
+  border: 1px solid #EAE1DC;
+  color: #1F1E1C;
+  border-radius: 18px;
+  padding: 1rem 1.2rem;
+  margin: 0.85rem auto 0.85rem 0;
+  max-width: 92%;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  box-shadow: 0 6px 18px rgba(31, 30, 28, 0.04);
+}
+[data-testid="stMarkdownContainer"] {
+  margin-bottom: 0.35rem !important;
+}
+
 st.markdown(
     f"""
     <style>
