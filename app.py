@@ -3,50 +3,8 @@ import os
 import uuid
 import requests
 import streamlit as st
-
 import streamlit.components.v1 as components
 
-import streamlit.components.v1 as components
-
-def render_voice_mic():
-    components.html(
-        """
-        <div style="display:flex;align-items:center;gap:8px;font-family:sans-serif;">
-          <button id="micBtn" type="button"
-            style="padding:7px 14px;border-radius:999px;border:1px solid #EAE1DC;background:#FFFFFF;color:#1F1E1C;cursor:pointer;font-size:13px;">
-            🎙️ Speak
-          </button>
-          <span id="micStatus" style="font-size:12px;color:#6E6A63;"></span>
-        </div>
-        <script>
-          const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-          const btn = document.getElementById("micBtn");
-          const status = document.getElementById("micStatus");
-          if (!SpeechRecognition) {
-            btn.disabled = true;
-            status.textContent = "Chrome mic supported nahi hai";
-          } else {
-            const rec = new SpeechRecognition();
-            rec.lang = "en-IN";
-            rec.interimResults = false;
-            btn.onclick = () => { status.textContent = "Listening..."; rec.start(); };
-            rec.onresult = (e) => {
-              const t = e.results[0][0].transcript;
-              status.textContent = "Heard: " + t;
-              const url = new URL(window.parent.location.href);
-              url.searchParams.set("voice", t);
-              window.parent.history.replaceState({}, "", url.toString());
-              window.parent.location.reload();
-            };
-            rec.onerror = (e) => { status.textContent = "Mic error: " + e.error; };
-          }
-        </script>
-        """,
-        height=44,
-    )
-    
-
-    
 st.set_page_config(
     page_title="Personal Assistant",
     page_icon="✦",
@@ -73,6 +31,49 @@ def get_greeting() -> str:
     if 17 <= hour < 22:
         return "Good evening, Ankit"
     return "Good night, Ankit"
+
+
+def render_voice_mic() -> None:
+    components.html(
+        """
+        <div style="display:flex;align-items:center;gap:8px;font-family:sans-serif;">
+          <button id="micBtn" type="button"
+            style="padding:7px 14px;border-radius:999px;border:1px solid #EAE1DC;background:#FFFFFF;color:#1F1E1C;cursor:pointer;font-size:13px;">
+            🎙️ Speak
+          </button>
+          <span id="micStatus" style="font-size:12px;color:#6E6A63;"></span>
+        </div>
+        <script>
+          const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+          const btn = document.getElementById("micBtn");
+          const status = document.getElementById("micStatus");
+          if (!SpeechRecognition) {
+            btn.disabled = true;
+            status.textContent = "Chrome mic supported nahi hai";
+          } else {
+            const rec = new SpeechRecognition();
+            rec.lang = "en-IN";
+            rec.interimResults = false;
+            btn.onclick = () => {
+              status.textContent = "Listening...";
+              rec.start();
+            };
+            rec.onresult = (e) => {
+              const t = e.results[0][0].transcript;
+              status.textContent = "Heard: " + t;
+              const url = new URL(window.parent.location.href);
+              url.searchParams.set("voice", t);
+              window.parent.history.replaceState({}, "", url.toString());
+              window.parent.location.reload();
+            };
+            rec.onerror = (e) => {
+              status.textContent = "Mic error: " + e.error;
+            };
+          }
+        </script>
+        """,
+        height=44,
+    )
 
 
 st.markdown(
@@ -144,16 +145,6 @@ st.markdown(
         line-height: 1.65;
         box-shadow: 0 6px 18px rgba(31, 30, 28, 0.04);
       }}
-      .agent-badge {{
-        display: inline-block;
-        margin-top: 0.65rem;
-        padding: 0.18rem 0.6rem;
-        border-radius: 999px;
-        font-size: 0.74rem;
-        color: #6E6A63;
-        background-color: #F4EFEA;
-        border: 1px solid #E7DFD7;
-      }}
     </style>
     """,
     unsafe_allow_html=True,
@@ -167,6 +158,9 @@ if "messages" not in st.session_state:
 
 if "pending_prompt" not in st.session_state:
     st.session_state.pending_prompt = None
+
+if "last_voice_prompt" not in st.session_state:
+    st.session_state.last_voice_prompt = ""
 
 with st.sidebar:
     st.markdown("### ✦ Workspace")
@@ -187,12 +181,13 @@ with st.sidebar:
         st.session_state.messages = []
         st.session_state.session_id = str(uuid.uuid4())[:8]
         st.session_state.pending_prompt = None
+        st.session_state.last_voice_prompt = ""
         st.rerun()
 
 
 def call_n8n_agent(message: str) -> str:
     if not WEBHOOK_URL:
-        return "Webhook URL configured is not `N8N_WEBHOOK_URL` secret or env should be set"
+        return "Webhook URL configured nahi hai. `N8N_WEBHOOK_URL` secret ya env var set karo."
     try:
         response = requests.post(
             WEBHOOK_URL,
@@ -221,7 +216,7 @@ def call_n8n_agent(message: str) -> str:
             )
         return str(data)
     except Exception as exc:
-        return f"n8n agent is not connect: `{exc}`"
+        return f"n8n agent se connect nahi ho paya: `{exc}`"
 
 
 if not st.session_state.messages:
@@ -250,11 +245,12 @@ for msg in st.session_state.messages:
             )
 
 voice_text = st.query_params.get("voice")
-if voice_text and voice_text != st.session_state.get("last_voice_prompt"):
+if voice_text and voice_text != st.session_state.last_voice_prompt:
     st.session_state.last_voice_prompt = voice_text
     st.session_state.pending_prompt = voice_text
     st.query_params.clear()
 
+render_voice_mic()
 typed_prompt = st.chat_input("Message Personal Assistant...")
 prompt = st.session_state.pending_prompt or typed_prompt
 if st.session_state.pending_prompt:
@@ -268,7 +264,7 @@ if prompt:
         with st.spinner("Thinking..."):
             reply = call_n8n_agent(prompt)
         st.markdown(
-            f'<div class="assistant-bubble">{reply}<div class="agent-badge">Generated by n8n Agent</div></div>',
+            f'<div class="assistant-bubble">{reply}</div>',
             unsafe_allow_html=True,
         )
 
