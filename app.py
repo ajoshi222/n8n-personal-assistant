@@ -216,5 +216,16 @@ if prompt:
             unsafe_allow_html=True,
         )
 
+    if isinstance(data, list) and data:
+            data = data[0]
+        if isinstance(data, dict):
+            return (
+                data.get("output")
+                or data.get("text")
+                or data.get("response")
+                or data.get("message")
+                or str(data)
+            )
+        return str(data)
     st.session_state.messages.append({"role": "assistant", "content": reply})
     st.rerun()
