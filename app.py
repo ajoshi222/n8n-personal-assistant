@@ -195,7 +195,17 @@ with st.sidebar:
         st.session_state.messages = []
         st.session_state.session_id = str(uuid.uuid4())[:8]
         st.rerun()
-
+greeting = get_greeting()
+st.markdown(
+    f"""
+    <div class="claude-header">
+      <div class="insta-avatar">✦</div>
+      <h1 class="claude-title">{greeting}</h1>
+      <p class="claude-sub">Connected to your n8n agent for expenses, Gmail, Calendar, Notes, and Tasks.</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 st.markdown(
     """
     <div class="claude-header">
